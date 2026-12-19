@@ -3,7 +3,7 @@ import { BOOKS, PLAN, BY_ID, TOTAL, WEEK, WEEKS, addDays, bibleOldUrl, bibleUrl,
 import { FAMILY } from './family.js';
 import { NANUM } from './nanum.js';
 import { NAME_MAX, NOTE_MAX, PRAY_MAX, SERMON_MAX, STUDY_MAX, Store, THANKS, THANKS_MAX, TITLE_MAX, counts, exportText, importText, both, mergeLines, newId, readShared, shareText } from './store.js';
-import { draw, icon, sunrise } from './art.js';
+import { draw, icon, sunrise, mark } from './art.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -388,8 +388,8 @@ const fold = (name, open, body) => `<details ${open ? 'open' : ''}><summary><spa
 function installHelp() {
   if (TEST) return '<h2 id="install">홈 화면에 추가하기</h2><section class="card"><p>휴대폰 홈 화면에 아이콘을 두는 방법은 앱의 정식 주소가 정해지면 이 자리에 나옵니다.</p></section>';
   return `<h2 id="install">홈 화면에 추가하는 방법</h2>${standalone() ? '<p class="bar flat">이미 홈 화면에서 열어 쓰고 계십니다.</p>' : installEvent ? '<button class="btn fill wide" data-act="install-now">지금 홈 화면에 추가하기</button>' : ''}<div class="gap">
-  ${fold('아이폰 (사파리)', isIOS, `<ol class="steps">${step('사파리로 이 앱을 열고, 주소창 옆의 <strong>점 세 개</strong> 또는 <strong>공유</strong> 단추를 누릅니다. 모양은 아이폰마다 조금 다릅니다.', draw.iphone1)}${step('점 세 개를 누르셨다면 <strong>공유</strong>를 누릅니다.', draw.iphone2)}${step('목록을 위로 밀어 올려 <strong>홈 화면에 추가</strong>를 누릅니다. <strong>웹 앱으로 열기</strong>가 보이면 켜 두세요.', draw.iphone3)}${step('<strong>추가</strong>를 누르면 홈 화면에 아이콘이 생깁니다. 앞으로는 그 아이콘으로 열어 주세요.')}</ol><p class="soft small">크롬으로 여셨다면 주소창 오른쪽의 공유 단추를 누르고 같은 방법으로 하시면 됩니다.</p>`)}
-  ${fold('안드로이드 (갤럭시 등)', isAndroid && !isKakao, `<ol class="steps">${step('크롬으로 이 앱을 열고, 오른쪽 위의 <strong>점 세 개</strong>를 누릅니다.', draw.android1)}${step('<strong>홈 화면에 추가</strong> 또는 <strong>설치 및 바로가기 만들기</strong>를 누르고, <strong>설치</strong>를 누릅니다.', draw.android2)}${step('홈 화면에 생긴 아이콘으로 열어 주세요.')}</ol><p class="soft small">삼성 인터넷에서는 메뉴에서 <strong>현재 페이지 추가</strong>, <strong>홈 화면</strong>을 차례로 누르시면 됩니다.</p>`)}
+  ${fold('아이폰 (사파리)', isIOS, `<ol class="steps">${step(`사파리로 이 앱을 열고, 주소창 옆의 <strong>점&nbsp;세&nbsp;개</strong> ${mark.dotsH} 를 누릅니다.`, draw.iphone1)}${step(`<strong>공유</strong> ${mark.share} 를 누릅니다.`, draw.iphone2)}${step('목록을 위로 밀어 올려 <strong>홈 화면에 추가</strong>를 누릅니다. <strong>웹 앱으로 열기</strong>가 보이면 켜 두세요.', draw.iphone3)}${step('<strong>추가</strong>를 누르면 홈 화면에 아이콘이 생깁니다. 앞으로는 그 아이콘으로 열어 주세요.')}</ol><p class="soft small">점 세 개 대신 <strong>공유</strong> 단추가 바로 보이면 그것을 누르시면 됩니다.</p><p class="soft small">크롬으로 여셨다면 주소창 오른쪽의 공유 단추를 누르고 같은 방법으로 하시면 됩니다.</p>`)}
+  ${fold('갤럭시', isAndroid && !isKakao, `<ol class="steps">${step(`이 앱을 열고, 화면 위나 아래에 있는 <strong>점&nbsp;세&nbsp;개</strong> ${mark.dots} 를 누릅니다.`, draw.galaxy1)}${step(`${mark.plus} <strong>현재 페이지 추가</strong>를 누릅니다.`, draw.galaxy2)}${step('<strong>웹 앱으로 설치</strong>를 누릅니다.', draw.galaxy3)}${step('<strong>홈 화면에 추가</strong>를 누르면 홈 화면에 아이콘이 생깁니다. 앞으로는 그 아이콘으로 열어 주세요.', draw.galaxy4)}</ol><p class="soft small">메뉴에 <strong>홈 화면에 추가</strong>가 바로 보이면 그것을 누르시면 됩니다.</p>`)}
   ${fold('카카오톡에서 열렸을 때', isKakao, `<p>카카오톡 안에서는 홈 화면에 추가할 수 없습니다.</p><ol class="steps">${step('안드로이드: 오른쪽 아래 메뉴에서 <strong>다른 브라우저로 열기</strong>를 누릅니다.')}${step('아이폰: 아래쪽 <strong>공유</strong> 단추를 누르고 <strong>사파리</strong>를 고릅니다.')}</ol><p class="soft small">잘 안 되면 휴대폰의 기본 카메라로 QR코드를 다시 찍어 주세요.</p>`)}</div>`;
 }
 const TEST_DAYS = [['', '오늘'], ['2027-01-03', '읽기를 시작하기 전날'], ['2027-01-04', '읽기를 시작하는 날'], ['2027-01-09', '첫 토요일'], ['2027-03-17', '3월의 평일'], ['2027-12-31', '마지막 날'], ['2028-01-01', '마친 뒤']];

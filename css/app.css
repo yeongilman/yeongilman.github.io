@@ -251,6 +251,7 @@ legend { font-weight: 700; padding: 0; overflow-wrap: anywhere; }
 .steps > li { display: grid; grid-template-columns: 2.1rem 1fr; gap: .2rem .6rem; padding: .7rem 0; border-top: 1px solid var(--line); }
 .steps > li:first-child { border-top: 0; }
 .steps > li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--main); color: var(--mainInk); font-weight: 700; }
+.inl { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.18em; }
 .steps figure { grid-column: 2; margin: .4rem 0 0; }
 .steps figure svg { width: 100%; max-width: 17rem; height: auto; color: var(--ink); }
 .draw-bg { fill: var(--paper); stroke: var(--line); } .draw-hi { fill: var(--tint); stroke: var(--main); } .draw-t { fill: var(--ink); stroke: none; font: 600 13px var(--body); } .draw-s { fill: var(--soft); stroke: none; font: 500 12px var(--body); } .draw-m { stroke: var(--main); } .draw-red { stroke: var(--red); stroke-width: 3; }

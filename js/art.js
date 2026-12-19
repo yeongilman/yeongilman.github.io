@@ -42,6 +42,15 @@ export const draw = {
   iphone1: frame('아이폰 사파리 아래쪽 주소창 옆의 점 세 개 단추', line('M24 26h130M24 44h190M24 62h160') + `<rect class="draw-hi" x="20" y="92" width="178" height="38" rx="19"/><text class="draw-s" x="109" y="116" text-anchor="middle">주소창</text>${dots(230, 111)}<circle class="draw-red" cx="230" cy="111" r="22"/>`),
   iphone2: frame('메뉴에서 공유를 누르는 그림', `<rect class="draw-hi" x="40" y="22" width="190" height="46" rx="12"/><g class="draw-m" transform="translate(66 45)"><path d="M0 4v-14M-4-6l4-4 4 4M-5-1h-2V9H7V-1H5"/></g><text class="draw-t" x="90" y="50">공유</text>` + line('M60 94h130M60 116h96')),
   iphone3: frame('목록에서 홈 화면에 추가를 누르는 그림', line('M40 28h110M40 122h150') + '<rect class="draw-hi" x="24" y="50" width="222" height="46" rx="12"/><text class="draw-t" x="42" y="78">홈 화면에 추가</text><g class="draw-m"><rect x="206" y="62" width="22" height="22" rx="6"/><path d="M217 68v10M212 73h10"/></g>'),
-  android1: frame('안드로이드 크롬 오른쪽 위의 점 세 개 단추', `<rect class="draw-hi" x="18" y="18" width="186" height="36" rx="18"/><text class="draw-s" x="111" y="41" text-anchor="middle">주소창</text>${dots(236, 36, 'v')}<circle class="draw-red" cx="236" cy="36" r="20"/>` + line('M24 82h150M24 100h200M24 118h120')),
-  android2: frame('메뉴에서 홈 화면에 추가 또는 설치를 누르는 그림', line('M92 26h90M92 116h120') + '<rect class="draw-hi" x="60" y="46" width="190" height="46" rx="12"/><text class="draw-t" x="78" y="74">홈 화면에 추가 · 설치</text>')
+  galaxy1: frame('점 세 개 단추', line('M24 34h130M24 56h150M24 94h120M24 116h150') + `<g transform="translate(222 75) scale(1.5)">${dots(0, 0, 'v')}</g><circle class="draw-red" cx="222" cy="75" r="28"/>`),
+  galaxy2: frame('메뉴에서 현재 페이지 추가를 누르는 그림', line('M40 28h110M40 122h150') + '<rect class="draw-hi" x="24" y="50" width="222" height="46" rx="12"/><g class="draw-m"><circle cx="50" cy="73" r="11"/><path d="M50 67.5v11M44.5 73h11"/></g><text class="draw-t" x="72" y="78">현재 페이지 추가</text>'),
+  galaxy3: frame('웹 앱으로 설치를 누르는 그림', line('M40 28h110M40 122h150') + '<rect class="draw-hi" x="24" y="50" width="222" height="46" rx="12"/><text class="draw-t" x="42" y="78">웹 앱으로 설치</text>'),
+  galaxy4: frame('홈 화면에 추가를 누르는 그림', line('M40 28h110M40 122h150') + '<rect class="draw-hi" x="24" y="50" width="222" height="46" rx="12"/><text class="draw-t" x="42" y="78">홈 화면에 추가</text>')
+};
+// 글 사이에 넣는 작은 그림: 점 세 개(세로, 가로), 공유, 동그라미 안의 더하기
+export const mark = {
+  dots: '<svg class="inl" viewBox="6 1 12 22" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="12" cy="4.5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19.5" r="2.2"/></g></svg>',
+  dotsH: '<svg class="inl" viewBox="1 1 22 22" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="4.5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19.5" cy="12" r="2.2"/></g></svg>',
+  share: '<svg class="inl" viewBox="1 1 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9H5v13h14V9h-3.5M12 15.5V2.5M8 6.3l4-4 4 4"/></svg>',
+  plus: '<svg class="inl" viewBox="1 1 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.8"/><path d="M12 7.2v9.6M7.2 12h9.6"/></svg>'
 };
