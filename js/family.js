@@ -1,6 +1,6 @@
-// 52주 가정예배 초안(2027년). 목사님이 검토하시기 전의 원고입니다. draft 가 true 인 동안은 성도에게 내보내지 않습니다.
+// 52주 가정예배(2027년)
 // 성경 본문은 싣지 않고 풀어 쓴 글과 장·절만 담았습니다. note 는 인도하시는 분께 드리는 말씀이며 없는 주도 있습니다.
-export const FAMILY = { draft: true, weeks: [
+export const FAMILY = { draft: false, weeks: [
   {
     n: 1, date: "2027-01-03", title: "생명을 택하는 우리 집", theme: "새해, 하나님 손 잡기",
     ref: "신명기 30:15-20", code: "DEU", ch: 30, v: [15, 20], hymn: [553, "새해 아침 환히 밝았네"],
