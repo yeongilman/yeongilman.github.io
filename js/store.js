@@ -10,7 +10,7 @@ export const NOTE_MAX = 300, STUDY = 4, STUDY_MAX = 500, THANKS = 5, THANKS_MAX 
 const KEY = 'malsseum.record';
 
 const blankTrial = () => ({ read: {}, notes: {}, study: {}, family: {} });
-const blank = () => ({ schema: SCHEMA, read: {}, notes: {}, study: {}, thanks: {}, prayers: [], sermons: [], family: {}, nanum: {}, people: [], asks: [], trial: blankTrial(), settings: { size: 1, theme: 'light' }, seen: {} });
+const blank = () => ({ schema: SCHEMA, read: {}, notes: {}, study: {}, thanks: {}, prayers: [], sermons: [], family: {}, nanum: {}, people: [], asks: [], trial: blankTrial(), settings: { size: 1 }, seen: {} });
 const plain = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
 const size = o => Object.keys(o).length;
 const isId = k => typeof k === 'string' && /^[a-z0-9]{6,24}$/.test(k);
@@ -59,8 +59,7 @@ export function normalize(raw) {
   d.nanum = cleanNanum(o.nanum); d.people = cleanList(o.people, person); d.asks = cleanList(o.asks, ask).filter(x => d.people.some(y => y.id === x.who));
   d.trial = { read: cleanRead(t.read), notes: cleanNotes(t.notes), study: cleanStudy(t.study), family: cleanFamily(t.family) };
   if ([1, 2, 3].includes(s.size)) d.settings.size = s.size;
-  // 밝기의 처음 값은 밝게입니다. 예전 판의 'auto'는 고른 것인지 처음 값인지 알 수 없어 한 번 밝게로 바뀌고, 새로 고른 '휴대폰에 맞춤'은 phone 으로 적습니다.
-  if (['phone', 'light', 'dark'].includes(s.theme)) d.settings.theme = s.theme;
+  // 예전 판에서 고른 밝기(theme)는 쓰지 않습니다. 앱은 늘 밝은 화면입니다.
   for (const [k, v] of Object.entries(plain(o.seen))) if (v === true) d.seen[k] = true;
   return d;
 }

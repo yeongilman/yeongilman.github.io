@@ -1,11 +1,6 @@
 @font-face { font-family: "MD Bonmun"; src: url(../fonts/bonmun.woff2) format("woff2"); font-weight: 45 920; font-display: swap; }
 @font-face { font-family: "MD Jemok"; src: url(../fonts/jemok.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-:root { color-scheme: light; --paper: #FAF7F2; --card: #FFFFFF; --ink: #231815; --soft: #5F534D; --line: #E6DED4; --main: #006E86; --mainInk: #FFFFFF; --tint: #E3F1F4; --red: #C81E37; --sun: #E2263C; --sea1: #0089A6; --sea2: #006E86; --sea3: #00566A; --sky: #FDEFE0; --sky2: #FBDCC4; }
-@media (prefers-color-scheme: dark) { :root[data-theme="phone"] { color-scheme: dark; --paper: #171413; --card: #231F1D; --ink: #F6F0EA; --soft: #C6BBB2; --line: #3D3633; --main: #63C6DA; --mainInk: #0E2329; --tint: #17353C; --red: #FF8A97; --sun: #EE4B5E; --sea1: #0E7E97; --sea2: #0A6379; --sea3: #074A5B; --sky: #2B2430; --sky2: #553040; } }
-:root[data-theme="dark"] { color-scheme: dark; --paper: #171413; --card: #231F1D; --ink: #F6F0EA; --soft: #C6BBB2; --line: #3D3633; --main: #63C6DA; --mainInk: #0E2329; --tint: #17353C; --red: #FF8A97; --sun: #EE4B5E; --sea1: #0E7E97; --sea2: #0A6379; --sea3: #074A5B; --sky: #2B2430; --sky2: #553040; }
-.on-dark { display: none; }
-@media (prefers-color-scheme: dark) { :root[data-theme="phone"] .on-dark { display: block; } :root[data-theme="phone"] .on-light { display: none; } }
-:root[data-theme="dark"] .on-dark { display: block; } :root[data-theme="dark"] .on-light { display: none; }
+:root { color-scheme: only light; --paper: #FAF7F2; --card: #FFFFFF; --ink: #231815; --soft: #5F534D; --line: #E6DED4; --main: #006E86; --mainInk: #FFFFFF; --tint: #E3F1F4; --red: #C81E37; --sun: #E2263C; --sea1: #0089A6; --sea2: #006E86; --sea3: #00566A; --sky: #FDEFE0; --sky2: #FBDCC4; }
 :root { font-size: 18px; --r: 1rem; --body: "MD Bonmun", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; --title: "MD Jemok", "AppleMyungjo", "Noto Serif KR", serif; }
 :root[data-size="2"] { font-size: 21px; }
 :root[data-size="3"] { font-size: 24px; }
@@ -25,8 +20,9 @@ main:focus { outline: none; }
 
 /* 머리와 아래 단추 */
 .top { display: flex; align-items: center; gap: .7rem; max-width: 44rem; margin: 0 auto; padding: calc(.5rem + env(safe-area-inset-top)) 1rem .35rem; }
-.brand { display: flex; align-items: center; min-height: 48px; }
-.logo { height: 34px; width: auto; }
+.brand { display: flex; align-items: center; min-height: 48px; margin-right: -5px; }
+/* 로고 그림에는 사방 5px 의 종이색 바탕이 들어 있습니다(브라우저가 화면을 어둡게 바꾸어도 글자가 보이도록). */
+.logo { height: 44px; width: auto; margin: -5px 0 -5px -5px; }
 .appname { margin-left: auto; font-family: var(--title); font-size: 1.1rem; white-space: nowrap; }
 .iconbtn { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -.6rem; color: var(--ink); border-radius: 50%; flex: none; }
 .iconbtn svg { width: 26px; height: 26px; }
@@ -277,7 +273,7 @@ dialog .art .sun { fill: var(--sun); }
   @keyframes up { from { transform: translateY(2rem); opacity: 0; } }
   @keyframes rise { from { transform: translateY(40px); } }
 }
-@media (min-width: 700px) { .actions { grid-template-columns: 1fr 1fr; } .logo { height: 40px; } dialog { margin: auto; } }
+@media (min-width: 700px) { .actions { grid-template-columns: 1fr 1fr; } .logo { height: 52px; margin: -6px 0 -6px -6px; } dialog { margin: auto; } }
 
 .scene-strip { overflow: visible; position: relative; z-index: -1; display: block; width: 100%; height: 124px; stroke: none; }
 .sun { fill: var(--sun); } .w1 { fill: var(--sea1); } .w2 { fill: var(--sea2); } .w3 { fill: var(--sea3); }

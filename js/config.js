@@ -13,8 +13,7 @@ export const CONFIG = {
   movedTo: '',
 
   color: {
-    light: { paper: '#FAF7F2', card: '#FFFFFF', ink: '#231815', soft: '#5F534D', line: '#E6DED4', main: '#006E86', mainInk: '#FFFFFF', tint: '#E3F1F4', red: '#C81E37', sun: '#E2263C', sea1: '#0089A6', sea2: '#006E86', sea3: '#00566A', sky: '#FDEFE0', sky2: '#FBDCC4' },
-    dark: { paper: '#171413', card: '#231F1D', ink: '#F6F0EA', soft: '#C6BBB2', line: '#3D3633', main: '#63C6DA', mainInk: '#0E2329', tint: '#17353C', red: '#FF8A97', sun: '#EE4B5E', sea1: '#0E7E97', sea2: '#0A6379', sea3: '#074A5B', sky: '#2B2430', sky2: '#553040' }
+    light: { paper: '#FAF7F2', card: '#FFFFFF', ink: '#231815', soft: '#5F534D', line: '#E6DED4', main: '#006E86', mainInk: '#FFFFFF', tint: '#E3F1F4', red: '#C81E37', sun: '#E2263C', sea1: '#0089A6', sea2: '#006E86', sea3: '#00566A', sky: '#FDEFE0', sky2: '#FBDCC4' }
   },
 
   reading: { start: '2027-01-04', end: '2027-12-31', year: 2027 },

@@ -406,7 +406,6 @@ function screenSettings() {
   const license = TEST ? '' : ` <a href="fonts/LICENSE-Pretendard-OFL.txt" ${ext}>프리텐다드 사용권</a>, <a href="fonts/LICENSE-GowunBatang-OFL.txt" ${ext}>고운바탕 사용권</a>`;
   return `<h1 class="page-title">설정과 도움말</h1>
   <section class="card"><h3>글씨 크기</h3><div class="choice sizes">${pick('size', 1, '보통', 's1')}${pick('size', 2, '크게', 's2')}${pick('size', 3, '아주 크게', 's3')}</div></section>
-  <section class="card"><h3>화면 밝기</h3><div class="choice">${pick('theme', 'phone', '휴대폰에 맞춤')}${pick('theme', 'light', '밝게')}${pick('theme', 'dark', '어둡게')}</div></section>
   ${installHelp()}
   <h2 id="keep">내 기록</h2>${store.aside().length ? '<section class="card"><p>예전에 읽지 못한 기록을 따로 보관해 두었습니다. 글로 복사해 교회에 보여 주시면 살릴 수 있는지 살펴볼 수 있습니다. 적으신 글이 들어 있을 수 있으니 믿는 분께만 보여 주세요.</p><button class="btn wide gap" data-act="aside-copy">읽지 못한 기록을 글로 복사하기</button></section>' : ''}<section class="card">${tally(store.data)}<p class="soft">휴대폰을 바꾸거나 인터넷 기록을 지우면 사라질 수 있습니다. 가끔 ${TEST ? '글로 복사해' : '파일로'} 보관해 두세요. 묵상, 감사, 기도 제목, 설교 노트, 우리 가족 기도까지 모두 들어가니 나만 보는 곳에 두시기를 권합니다.</p><div class="row gap">${TEST ? '' : '<button class="btn" data-act="export-file">파일로 보관하기</button>'}<button class="btn" data-act="export-copy">글로 복사하기</button></div>${TEST ? `<p class="soft small gap">${NO_FILE}</p>` : ''}<button class="btn plain wide gap" data-act="import">보관한 기록 가져오기</button><button class="btn danger wide gap" data-act="clear">기록 모두 지우기</button></section>
   <h2>개인정보 안내</h2><section class="card"><p>이 앱은 회원 이름이나 전화번호를 묻지 않습니다. 읽은 표시와 묵상, 감사, 기도 제목, 설교 노트, 말씀 나눔에 적은 글, 가정예배와 우리 가족 기도(집에서 부르는 이름 포함)는 모두 이 휴대폰에만 저장되며, 앱이 교회나 다른 사람에게 보내지 않습니다. 우리 가족 기도는 직접 골라 보내실 때만 밖으로 나갑니다.</p><p class="gap">성경 본문, 설교 영상, 지도를 열 때는 대한성서공회, 유튜브, 네이버, 카카오의 화면으로 연결되며 그곳의 방침을 따릅니다.</p></section>
@@ -574,7 +573,7 @@ const ACT = {
   'export-file': exportFile, 'export-copy': exportCopy, import: () => importSheet(),
   'import-go': () => tryImport($('#code').value), 'import-file': () => $('#file').click(),
   'import-yes': () => { if (!incoming) return; const ok = store.merge(incoming); incoming = null; store.startIfDue(today); sheet.close(); render(); toast(ok ? '기록을 가져왔습니다.' : '저장하지 못해 가져오지 않았습니다. 있던 기록은 그대로입니다.'); },
-  clear: () => openSheet(`<h2>기록을 모두 지울까요?</h2><p>아래 기록이 모두 지워지고 되돌릴 수 없습니다. 먼저 보관해 두시기를 권합니다.</p>${tally(store.data)}${store.aside().length ? '<p class="bar warn">읽지 못해 따로 보관해 둔 기록도 함께 지워집니다.</p>' : ''}<p class="soft">글씨 크기와 화면 밝기는 그대로 둡니다.</p><div class="stack"><button class="btn wide" data-act="${TEST ? 'export-copy' : 'export-file'}">${TEST ? '글로 복사하기' : '파일로 보관하기'}</button>${TEST ? `<p class="soft small">${NO_FILE}</p>` : ''}<button class="btn danger wide" data-act="clear-yes">모두 지우기</button>${closeBtn('그만두기')}</div>`),
+  clear: () => openSheet(`<h2>기록을 모두 지울까요?</h2><p>아래 기록이 모두 지워지고 되돌릴 수 없습니다. 먼저 보관해 두시기를 권합니다.</p>${tally(store.data)}${store.aside().length ? '<p class="bar warn">읽지 못해 따로 보관해 둔 기록도 함께 지워집니다.</p>' : ''}<p class="soft">글씨 크기는 그대로 둡니다.</p><div class="stack"><button class="btn wide" data-act="${TEST ? 'export-copy' : 'export-file'}">${TEST ? '글로 복사하기' : '파일로 보관하기'}</button>${TEST ? `<p class="soft small">${NO_FILE}</p>` : ''}<button class="btn danger wide" data-act="clear-yes">모두 지우기</button>${closeBtn('그만두기')}</div>`),
   'clear-yes': () => { const ok = store.clear(); sheet.close(); render(); toast(ok ? '기록을 모두 지웠습니다.' : '기록을 지우지 못했습니다.'); },
   retry: () => { flushNote(); const ok = store.save(); bars(); toast(ok ? '저장했습니다.' : FAIL); },
   'aside-copy': () => copyText(store.aside().join('\n\n'), '읽지 못한 기록을 복사했습니다. 메모장에 붙여 넣어 두세요.', '읽지 못한 기록'),
@@ -687,13 +686,7 @@ document.addEventListener('toggle', e => {
 }, true);
 sheet.addEventListener('close', () => { flushNote(); incoming = null; received = null; sheet.innerHTML = ''; if (stale) store.sync(); stale = false; if (route()[0] !== 'listen') refresh(); });
 
-function applySettings() {
-  const r = document.documentElement, s = store.data.settings;
-  r.dataset.size = s.size; window.look(s.theme); shown = r.dataset.theme;
-}
-// 시험판을 보여 주는 쪽이 나중에 밝기를 바꾸면, '휴대폰에 맞춤'일 때만 따릅니다.
-let shown = '';
-if (TEST) new MutationObserver(() => { const t = document.documentElement.dataset.theme; if (t === shown) return; window.look(store.data.settings.theme, t || ''); shown = document.documentElement.dataset.theme; }).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+const applySettings = () => { document.documentElement.dataset.size = store.data.settings.size; };
 const typing = () => !!document.activeElement && ['TEXTAREA', 'INPUT'].includes(document.activeElement.tagName);
 
 // 새 주소로 옮겨 올 때 주소 뒤에 실려 온 기록
