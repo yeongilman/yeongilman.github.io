@@ -2,6 +2,7 @@ import { CONFIG as C } from './config.js';
 import { BOOKS, PLAN, BY_ID, TOTAL, WEEK, WEEKS, addDays, bibleOldUrl, bibleUrl, bookDone, dayName, diffDays, familyUrl, familyWeek, fullDay, isIso, missed, monthDay, phase, readCount, scheduleNext, seoulToday, shortDay, title, unread, weekday } from './plan.js';
 import { FAMILY } from './family.js';
 import { NANUM } from './nanum.js';
+import { SPOON } from './spoon.js';
 import { NAME_MAX, NOTE_MAX, PRAY_MAX, SERMON_MAX, STUDY_MAX, Store, THANKS, THANKS_MAX, TITLE_MAX, counts, exportText, importText, both, mergeLines, newId, readShared, shareText } from './store.js';
 import { draw, icon, sunrise, mark } from './art.js';
 
@@ -95,7 +96,7 @@ function screenToday() {
   const notes = C.notices.filter(x => x.from <= today && today <= x.to).map(x => `<section class="card gap"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.list ? `<ul class="gap">${x.list.map(([when, name, time]) => `<li class="line-item"><span class="when">${esc(when)}</span><span class="grow"><strong>${esc(name)}</strong><span class="kind">${esc(time)}</span></span></li>`).join('')}</ul>` : ''}${x.more ? `<p class="soft small gap">${esc(x.more)}</p>` : ''}</section>`).join('');
   const late = gone.length ? `<section class="card gap"><h3>아직 읽지 않은 말씀 ${gone.length}장</h3><p class="soft">${ph === 'day' ? '오늘 말씀부터 읽고, 시간이 날 때 한 장씩 읽으시면 됩니다.' : '한 장씩 천천히 읽으시면 됩니다.'}</p>${ph === 'weekend' ? `<ul class="gap">${gone.slice(0, 3).map(missRow).join('')}</ul>` : ''}<a class="more" href="#table-left">모아서 보기</a></section>` : '';
   const soon = scheduleNext(today, 3);
-  return `${top}${familyCard()}${nanumCard()}${quietRow()}${notes}${late}${installCard()}${verseCard(today)}${soon.length ? `<h2>다가오는 일정</h2><section class="card"><ul>${soon.map(eventRow).join('')}</ul><a class="more" href="#schedule">일정 모두 보기</a></section>` : ''}`;
+  return `${top}${familyCard()}${nanumCard()}${quietRow()}${spoonCard()}${notes}${late}${installCard()}${verseCard(today)}${soon.length ? `<h2>다가오는 일정</h2><section class="card"><ul>${soon.map(eventRow).join('')}</ul><a class="more" href="#schedule">일정 모두 보기</a></section>` : ''}`;
 }
 function familyCard() {
   const w = familyWeek(today);
@@ -166,6 +167,45 @@ function screenListen() {
   <h2>설교 노트</h2><section class="card"><p>설교를 들으며 마음에 남은 말씀을 적어 둘 수 있습니다.</p><div class="row gap"><button class="btn" data-act="sermon-new">${icon.pen}<span>새로 적기</span></button><a class="btn plain" href="#sermons">적은 노트 보기</a></div></section>
   <h2>라디오 방송 설교</h2><section class="card"><h3>${esc(C.radio.title)}</h3><p>${esc(C.radio.time)}</p><p>${esc(C.radio.place)}</p><p class="soft gap">${esc(C.radio.text)}</p></section>`;
 }
+
+// ── 은혜 한 스푼 ─────────────────────────────
+const CLIPS = SPOON.list.map(([id, on, title, sec]) => ({ id, on, title, sec }));
+const clipUrl = c => `https://www.youtube.com/shorts/${c.id}`;
+const clipLong = c => [Math.floor(c.sec / 60) ? `${Math.floor(c.sec / 60)}분` : '', c.sec % 60 ? `${c.sec % 60}초` : ''].filter(Boolean).join(' ');
+const clipDay = c => `<span class="nb">${c.on.slice(0, 4)}년</span> <span class="nb">${monthDay(c.on)}</span>`;
+// 시험판에서는 앱 안에서 영상을 틀 수 없어 유튜브로 바로 갑니다.
+const clipRow = c => `<a class="clip" ${TEST ? `href="${esc(clipUrl(c))}" ${ext}` : `href="#spoon-${c.id}"`}><span class="pic"><img src="${esc(SPOON.pics ? SPOON.pics[c.id] : `img/spoon/${c.id}.jpg`)}" width="312" height="416" alt=""><i>${icon.play}</i></span><span class="grow"><strong>${esc(c.title)}</strong><span class="kind">${clipDay(c)}</span><span class="kind">${clipLong(c)}</span></span></a>`;
+function spoonCard() {
+  return CLIPS.length ? `<h2>은혜 한 스푼</h2><section class="card">${clipRow(CLIPS[0])}<a class="more" href="#spoon">짧은 영상 모두 보기</a></section>` : '';
+}
+function screenSpoon() {
+  return `<h1 class="page-title">은혜 한 스푼</h1><p>성경 속 그날, 그 사람의 이야기를 짧은 영상으로 들려드립니다. ${TEST ? '누르면 유튜브에서 볼 수 있습니다.' : '보고 싶은 영상을 눌러 주세요.'}</p>
+  <section class="card list gap"><ul>${CLIPS.map(c => `<li>${clipRow(c)}</li>`).join('')}</ul></section>
+  <a class="btn wide gap" href="${esc(SPOON.shorts)}" ${ext}>${icon.listen}<span>유튜브에서 모두 보기</span></a>
+  <p class="soft small gap">영상을 볼 때는 데이터가 많이 쓰일 수 있습니다. 와이파이를 켜고 보시면 좋습니다.</p>`;
+}
+// 영상 창: 주소가 #spoon-<번호> 인 동안 열려 있어, 휴대폰의 뒤로 가기로도 닫힙니다. 닫으면 영상을 통째로 치워 소리가 남지 않습니다.
+const player = $('#player');
+const clipNow = () => TEST ? undefined : CLIPS.find(c => location.hash === `#spoon-${c.id}`);
+let playing = '', last = '', stepped = false;
+function play() {
+  const c = clipNow(); if (!c) { stopPlay(); last = ''; return; }
+  if (playing === c.id && player.open) return;
+  const on = navigator.onLine; playing = on ? c.id : ''; last = c.id; hush(); document.title = `은혜 한 스푼 · ${C.name}`;
+  player.innerHTML = `<div class="bar1"><h2 id="player-title">${esc(c.title)}</h2><button class="btn" data-act="play-close" autofocus>${icon.close}<span>닫기</span></button></div>
+  <div class="tall"><p>${on ? '영상을 불러오고 있습니다.' : '인터넷에 연결되면 영상을 볼 수 있습니다.'}</p>${on ? `<iframe src="https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&amp;playsinline=1&amp;rel=0&amp;hl=ko" title="${esc(c.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}</div>
+  <p class="bar2"><span>영상이 나오지 않으면</span> <a href="${esc(clipUrl(c))}" ${ext}>유튜브에서 보기</a></p>`;
+  if (!player.open) player.showModal();
+}
+function stopPlay() { playing = ''; player.innerHTML = ''; if (player.open) player.close(); }
+// 누른 카드로 손가락(초점)을 돌려놓습니다.
+function backToClip() { const a = $(`#main .clip[href="#spoon-${last}"]`); last = ''; if (a) a.focus({ preventScroll: true }); }
+player.addEventListener('close', () => {
+  if (player.open) return;
+  stopPlay(); if (!clipNow()) return;
+  // 앱 안에서 눌러 열었으면 보던 화면으로, 주소로 바로 열었으면 모아 보기로 돌아갑니다.
+  if (stepped) history.back(); else { setHash('#spoon'); shown = location.hash; backToClip(); }
+});
 
 // ── 가정예배 ─────────────────────────────────
 const draftLine = () => TEST && FAMILY.draft ? '<p class="soft small draft">목사님 검토 전 초안</p>' : '';
@@ -362,7 +402,7 @@ function sermonSheet(id) {
 }
 
 // ── 더보기 ───────────────────────────────────
-const screenMore = () => `<h1 class="page-title">더보기</h1>${links([['nanum', 'nanum', '말씀 나눔', '구역모임지로 함께 나눕니다'], ['listen', 'listen', '말씀 듣기', '설교 영상과 라디오 방송'], ['church', 'church', '예배와 교회', '예배 시간, 오시는 길, 연락처'], ['schedule', 'schedule', '교회 일정', '달마다 있는 예배와 모임'], ['settings', 'settings', '설정과 도움말', '글씨 크기, 기록 보관, 홈 화면에 추가']])}`;
+const screenMore = () => `<h1 class="page-title">더보기</h1>${links([['nanum', 'nanum', '말씀 나눔', '구역모임지로 함께 나눕니다'], ['listen', 'listen', '말씀 듣기', '설교 영상과 라디오 방송'], ['spoon', 'spoon', '은혜 한 스푼', '짧은 영상으로 듣는 성경 이야기'], ['church', 'church', '예배와 교회', '예배 시간, 오시는 길, 연락처'], ['schedule', 'schedule', '교회 일정', '달마다 있는 예배와 모임'], ['settings', 'settings', '설정과 도움말', '글씨 크기, 기록 보관, 홈 화면에 추가']])}`;
 
 // ── 예배와 교회 ──────────────────────────────
 const times = rows => `<table class="times"><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}<span>${esc(r[2])}</span></td></tr>`).join('')}</tbody></table>`;
@@ -418,7 +458,7 @@ const TABS = [['today', '오늘'], ['table', '읽기표'], ['family', '가정예
 const SCREENS = {
   today: [screenToday, '오늘', 'today'], table: [screenTable, '읽기표', 'table'], family: [screenFamily, '가정예배', 'family'], home: [screenHome, '우리 가족 기도', 'family'],
   my: [screenMy, '나의 기록', 'my'], thanks: [screenThanks, '감사일기', 'my'], pray: [screenPray, '기도수첩', 'my'], sermons: [screenSermons, '설교 노트', 'my'],
-  more: [screenMore, '더보기', 'more'], nanum: [screenNanum, '말씀 나눔', 'more'], listen: [screenListen, '말씀 듣기', 'more'], church: [screenChurch, '예배와 교회', 'more'], schedule: [screenSchedule, '교회 일정', 'more'], settings: [screenSettings, '설정과 도움말', 'more']
+  more: [screenMore, '더보기', 'more'], nanum: [screenNanum, '말씀 나눔', 'more'], listen: [screenListen, '말씀 듣기', 'more'], spoon: [screenSpoon, '은혜 한 스푼', 'more'], church: [screenChurch, '예배와 교회', 'more'], schedule: [screenSchedule, '교회 일정', 'more'], settings: [screenSettings, '설정과 도움말', 'more']
 };
 const route = () => { const [a, b = ''] = location.hash.slice(1).split('-'); return [Object.hasOwn(SCREENS, a) ? a : 'today', b]; };
 function bars() {
@@ -433,6 +473,7 @@ function bars() {
   if (inApp) out.push(`<div class="bar"><p><strong>${isKakao ? '카카오톡' : '다른 앱'} 안에서 열렸습니다.</strong> 기록을 잘 보관하려면 ${isIOS ? '사파리' : '크롬이나 삼성 인터넷'}에서 열어 주세요.</p>${isKakao ? '<button class="btn fill" data-act="outside">브라우저로 열기</button> ' : ''}<a class="more" href="#settings">여는 방법 보기</a></div>`);
   $('#bars').innerHTML = out.join('');
 }
+let shown = '';
 function render({ move = false } = {}) {
   const [name, sub] = route(), [make, full, under] = SCREENS[name];
   $('#main').innerHTML = make(sub); growAll();
@@ -442,6 +483,7 @@ function render({ move = false } = {}) {
   const chip = $('.chips [aria-pressed="true"]'); if (chip) chip.parentElement.scrollLeft = chip.offsetLeft - 60;
   if (name === 'settings' && !TEST) version();
   if (move) { scrollTo(0, 0); $('#main').focus({ preventScroll: true }); if (name === 'settings' && sub === 'keep') $('#keep').scrollIntoView(); }
+  shown = location.hash; play();
 }
 // 누른 자리와 화면 위치를 지킨 채 다시 그립니다.
 function refresh(act, id) {
@@ -608,6 +650,7 @@ const ACT = {
     openSheet(`<h2>${pr ? '이 기도 제목을' : '이 설교 노트를'} 지울까요?</h2><p class="cut">${esc(pr ? x.text : [dated(x.on), x.title, x.ref, x.text].filter(Boolean).join(' · '))}</p><p class="gap">${pr ? (x.done ? '응답받은 날과 적은 글도 함께 지워집니다. ' : '') : '날짜, 제목, 본문, 적은 글이 함께 지워집니다. '}되돌릴 수 없습니다.</p><div class="stack"><button class="btn danger wide" data-act="drop-yes" data-k="${k}" data-id="${id}">지우기</button>${closeBtn('그만두기')}</div>`);
   },
   'drop-yes': el => { const ok = store.drop(el.dataset.k, el.dataset.id); sheet.close(); toast(ok ? '지웠습니다.' : FAIL); },
+  'play-close': () => player.close(),
   outside: () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); }
 };
 document.addEventListener('click', e => {
@@ -695,10 +738,16 @@ function carried() {
   let code = ''; try { code = decodeURIComponent(location.hash.slice(8)); } catch { /* 아래에서 안내 */ }
   setHash('#today'); render(); tryImport(code);
 }
-addEventListener('hashchange', () => { flushNote(); if (sheet.open) sheet.close(); if (carrying()) carried(); else render({ move: true }); });
+addEventListener('hashchange', () => {
+  flushNote(); if (sheet.open) sheet.close();
+  // 영상은 보던 화면 위에 열고, 닫으면 그 화면을 보던 자리 그대로 둡니다.
+  if (clipNow()) { stepped = true; play(); return; }
+  const over = !!last; stopPlay(); stepped = false;
+  if (carrying()) carried(); else if (over && location.hash === shown) { document.title = `${SCREENS[route()[0]][1]} · ${C.name}`; backToClip(); } else render({ move: true });
+});
 addEventListener('storage', e => { if (e.key !== store.key) return; if (typing() && document.hasFocus()) stale = true; else catchUp(); });
 addEventListener('focus', () => { if (stale) catchUp(); });
-for (const n of ['online', 'offline']) addEventListener(n, () => { if (route()[0] === 'listen') render(); });
+for (const n of ['online', 'offline']) addEventListener(n, () => { if (route()[0] === 'listen') render(); else if (player.open) play(); });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if (route()[0] === 'settings') refresh(); });
 addEventListener('appinstalled', () => { installEvent = null; store.see('install'); if (!typing()) refresh(); });
 addEventListener('pagehide', flushNote);
@@ -725,7 +774,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') { flushNote(); return; }
   tick(); if (stale) catchUp();
   if (store.problem === 'blocked' && store.save()) bars();
-  if (fresh && !sheet.open && !typing()) { location.reload(); return; }
+  if (fresh && !sheet.open && !player.open && !typing()) { location.reload(); return; }
   if (reg && navigator.onLine) reg.update().catch(() => {});
 });
 
