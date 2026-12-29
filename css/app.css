@@ -154,6 +154,17 @@ li + li > .clip { border-top: 1px solid var(--line); }
 .clip .grow { flex: 1; min-width: 0; }
 .clip strong { display: block; font-family: var(--title); font-size: min(1.3rem, 6.4vw); line-height: 1.4; }
 .clip .kind { display: block; margin-top: .15rem; font-size: .95rem; }
+/* 오늘 화면 맨 위의 카드: 아래의 살구색 말씀 카드와 한눈에 갈리도록 바다색. 글자는 흰색, 누르는 곳은 살구색 */
+.spoon { margin: .2rem 0 1rem; padding: .8rem 1rem 1rem; border: 0; background: var(--sea2) linear-gradient(var(--sea2), var(--sea3)); color: #fff; }
+.spoon .clip, .spoon .clip .kind { color: #fff; }
+.spoon :focus-visible { outline-color: #fff; }
+.spoon .btn { background: var(--sky2); border-color: var(--sky2); color: var(--ink); }
+.spoon h2 { display: flex; align-items: center; gap: .4rem; margin: 0 0 .5rem; font-family: var(--title); font-size: min(1.5rem, 7.4vw); line-height: 1.3; }
+.spoon h2 svg { width: 1.2em; height: 1.2em; flex: none; color: var(--sky2); }
+.spoon .clip { padding: 0 0 .8rem; }
+.spoon .clip .pic { width: min(9rem, 42%); }
+.spoon .clip i { width: 48px; height: 48px; background: var(--sky2); color: var(--sea3); }
+.spoon .clip i svg { width: 32px; height: 32px; }
 #player { width: 100%; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); border-radius: 0; background: #14110f; color: #fff; overflow: hidden; }
 #player[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
 html:has(#player[open]) { overflow: hidden; background: #14110f; }

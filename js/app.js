@@ -96,7 +96,7 @@ function screenToday() {
   const notes = C.notices.filter(x => x.from <= today && today <= x.to).map(x => `<section class="card gap"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.list ? `<ul class="gap">${x.list.map(([when, name, time]) => `<li class="line-item"><span class="when">${esc(when)}</span><span class="grow"><strong>${esc(name)}</strong><span class="kind">${esc(time)}</span></span></li>`).join('')}</ul>` : ''}${x.more ? `<p class="soft small gap">${esc(x.more)}</p>` : ''}</section>`).join('');
   const late = gone.length ? `<section class="card gap"><h3>아직 읽지 않은 말씀 ${gone.length}장</h3><p class="soft">${ph === 'day' ? '오늘 말씀부터 읽고, 시간이 날 때 한 장씩 읽으시면 됩니다.' : '한 장씩 천천히 읽으시면 됩니다.'}</p>${ph === 'weekend' ? `<ul class="gap">${gone.slice(0, 3).map(missRow).join('')}</ul>` : ''}<a class="more" href="#table-left">모아서 보기</a></section>` : '';
   const soon = scheduleNext(today, 3);
-  return `${top}${familyCard()}${nanumCard()}${quietRow()}${spoonCard()}${notes}${late}${installCard()}${verseCard(today)}${soon.length ? `<h2>다가오는 일정</h2><section class="card"><ul>${soon.map(eventRow).join('')}</ul><a class="more" href="#schedule">일정 모두 보기</a></section>` : ''}`;
+  return `${spoonCard()}${top}${familyCard()}${nanumCard()}${quietRow()}${notes}${late}${installCard()}${verseCard(today)}${soon.length ? `<h2>다가오는 일정</h2><section class="card"><ul>${soon.map(eventRow).join('')}</ul><a class="more" href="#schedule">일정 모두 보기</a></section>` : ''}`;
 }
 function familyCard() {
   const w = familyWeek(today);
@@ -174,9 +174,10 @@ const clipUrl = c => `https://www.youtube.com/shorts/${c.id}`;
 const clipLong = c => [Math.floor(c.sec / 60) ? `${Math.floor(c.sec / 60)}분` : '', c.sec % 60 ? `${c.sec % 60}초` : ''].filter(Boolean).join(' ');
 const clipDay = c => `<span class="nb">${c.on.slice(0, 4)}년</span> <span class="nb">${monthDay(c.on)}</span>`;
 // 시험판에서는 앱 안에서 영상을 틀 수 없어 유튜브로 바로 갑니다.
-const clipRow = c => `<a class="clip" ${TEST ? `href="${esc(clipUrl(c))}" ${ext}` : `href="#spoon-${c.id}"`}><span class="pic"><img src="${esc(SPOON.pics ? SPOON.pics[c.id] : `img/spoon/${c.id}.jpg`)}" width="312" height="416" alt=""><i>${icon.play}</i></span><span class="grow"><strong>${esc(c.title)}</strong><span class="kind">${clipDay(c)}</span><span class="kind">${clipLong(c)}</span></span></a>`;
+const clipRow = (c, day = true) => `<a class="clip" ${TEST ? `href="${esc(clipUrl(c))}" ${ext}` : `href="#spoon-${c.id}"`}><span class="pic"><img src="${esc(SPOON.pics ? SPOON.pics[c.id] : `img/spoon/${c.id}.jpg`)}" width="312" height="312" alt=""><i>${icon.play}</i></span><span class="grow"><strong>${esc(c.title)}</strong>${day ? `<span class="kind">${clipDay(c)}</span>` : ''}<span class="kind">${clipLong(c)}</span></span></a>`;
+// 오늘 화면의 맨 위. 처음 들어온 분도 바로 볼 수 있게 가장 새 영상 하나를 보입니다.
 function spoonCard() {
-  return CLIPS.length ? `<h2>은혜 한 스푼</h2><section class="card">${clipRow(CLIPS[0])}<a class="more" href="#spoon">짧은 영상 모두 보기</a></section>` : '';
+  return CLIPS.length ? `<section class="card spoon"><h2>${icon.spoon}<span>은혜 한 스푼</span></h2>${clipRow(CLIPS[0], false)}<a class="btn wide" href="#spoon">은혜 한 스푼 모두 보기</a></section>` : '';
 }
 function screenSpoon() {
   return `<h1 class="page-title">은혜 한 스푼</h1><p>성경 속 그날, 그 사람의 이야기를 짧은 영상으로 들려드립니다. ${TEST ? '누르면 유튜브에서 볼 수 있습니다.' : '보고 싶은 영상을 눌러 주세요.'}</p>
