@@ -163,6 +163,7 @@ li + li > .clip { border-top: 1px solid var(--line); }
 .spoon h2 svg { width: 1.2em; height: 1.2em; flex: none; color: var(--sky2); }
 .spoon .clip { padding: 0 0 .8rem; }
 .spoon .clip .pic { width: min(9rem, 42%); }
+@media (max-width: 379px) { .spoon .clip .pic { width: min(9rem, 34%); } } /* 좁은 휴대폰: 긴 제목이 오늘 말씀을 밀어내지 않게 글 자리를 넓힙니다 */
 .spoon .clip i { width: 48px; height: 48px; background: var(--sky2); color: var(--sea3); }
 .spoon .clip i svg { width: 32px; height: 32px; }
 #player { width: 100%; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); border-radius: 0; background: #14110f; color: #fff; overflow: hidden; }

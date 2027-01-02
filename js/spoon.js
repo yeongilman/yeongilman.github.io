@@ -6,6 +6,9 @@ export const SPOON = {
   channel: 'UCyRfEbydmN0zM0C7S2WIGig',
   shorts: 'https://www.youtube.com/@yehome09/shorts',
   list: [
+    ["9hEcOEZlC2Y", "2027-01-02", "아무도 알아주지 않는 손의 수고를 기억하시는 분", 50],
+    ["L7SRS1-_mZU", "2027-01-02", "매일 아침 통장에 8만 6천 4백 원이 들어온다면", 56],
+    ["IhAkRNbnX58", "2027-01-02", "빈집에 들어가도 외롭지 않은 이유", 55],
     ["Gpv_PVIUukQ", "2026-12-29", "올 한 해 이룬 게 없어도 괜찮은 이유", 42],
     ["D99vHObUaCQ", "2026-12-29", "치매 걸린 어머니가 끝내 잊지 못한 한 가지", 44],
     ["PWwfPoNuSiU", "2026-12-29", "분식집의 형과 아버지", 43],
